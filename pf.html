@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidhaya Katoch — Web Developer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0d0d0d;
+            --ink2: #3a3a3a;
+            --ink3: #767676;
+            --paper: #f5f2ed;
+            --white: #ffffff;
+            --accent: #1a1aff;
+            --accent2: #ff3d00;
+            --accent3: #00c896;
+            --border: rgba(13, 13, 13, 0.1);
+            --border2: rgba(13, 13, 13, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            cursor: none;
+            overflow-x: hidden;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid var(--ink);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: all 0.15s ease;
+            opacity: 0.4;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 18px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            background: rgba(245, 242, 237, 0.92);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .nav-logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--ink2);
+            letter-spacing: 0.04em;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-cta {
+            font-size: 13px;
+            font-weight: 500;
+            padding: 8px 20px;
+            background: var(--ink);
+            color: var(--paper) !important;
+            border-radius: 100px;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent) !important;
+            color: var(--paper) !important;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            padding: 130px 48px 80px;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(26, 26, 255, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-eyebrow {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: rise 0.7s 0.1s forwards;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 1.5px;
+            background: var(--accent);
+        }
+
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(52px, 7vw, 88px);
+            line-height: 1.0;
+            letter-spacing: -3px;
+            color: var(--ink);
+            opacity: 0;
+            animation: rise 0.7s 0.2s forwards;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--accent);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-sub {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--ink2);
+            font-weight: 300;
+            max-width: 480px;
+            margin-top: 24px;
+            opacity: 0;
+            animation: rise 0.7s 0.35s forwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            opacity: 0;
+            animation: rise 0.7s 0.5s forwards;
+        }
+
+        .btn-primary {
+            font-family: 'Instrument Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 14px 32px;
+            background: var(--ink);
+            color: var(--paper);
+            border: none;
+            border-radius: 100px;
+            text-decoration: none;
+            cursor: none;
+            transition: all 0.25s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            font-family: 'Instrument Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 13px 30px;
+            background: transparent;
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+            border-radius: 100px;
+            text-decoration: none;
+            cursor: none;
+            transition: all 0.25s;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Card */
+        .hero-card {
+            background: var(--white);
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            padding: 36px;
+            opacity: 0;
+            animation: rise 0.8s 0.4s forwards;
+            position: relative;
+        }
+
+        .hero-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a1aff22, #1a1aff44);
+            border: 2px solid rgba(26, 26, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 26px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .hero-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: -0.3px;
+        }
+
+        .hero-card p {
+            font-size: 13px;
+            color: var(--ink3);
+            margin-top: 4px;
+        }
+
+        .hero-card-divider {
+            height: 1px;
+            background: var(--border2);
+            margin: 20px 0;
+        }
+
+        .hero-stat-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-num {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            color: var(--ink);
+            letter-spacing: -1px;
+        }
+
+        .hero-stat-lbl {
+            font-size: 11px;
+            color: var(--ink3);
+            margin-top: 2px;
+            letter-spacing: 0.05em;
+        }
+
+        .status-dot {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--accent3);
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        .status-dot::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent3);
+            box-shadow: 0 0 0 3px rgba(0, 200, 150, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 3px rgba(0, 200, 150, 0.2)
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(0, 200, 150, 0.1)
+            }
+        }
+
+        /* TICKER */
+        .ticker {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            overflow: hidden;
+            background: var(--ink);
+        }
+
+        .ticker-inner {
+            display: flex;
+            gap: 0;
+            animation: ticker 25s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-item {
+            font-family: 'Syne', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--paper);
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .ticker-item::after {
+            content: '✦';
+            color: var(--accent);
+            font-size: 10px;
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(0)
+            }
+
+            100% {
+                transform: translateX(-50%)
+            }
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 100px 48px;
+        }
+
+        section:nth-child(even) {
+            background: var(--white);
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 24px;
+            height: 1.5px;
+            background: var(--accent);
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(32px, 4vw, 52px);
+            letter-spacing: -1.5px;
+            line-height: 1.05;
+            color: var(--ink);
+            margin-bottom: 56px;
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .about-text {
+            font-size: 16px;
+            line-height: 1.85;
+            color: var(--ink2);
+            font-weight: 300;
+        }
+
+        .about-text p {
+            margin-bottom: 18px;
+        }
+
+        .about-text strong {
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .about-details {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            background: var(--paper);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .detail-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .detail-key {
+            font-size: 11px;
+            color: var(--ink3);
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+        }
+
+        .detail-val {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-top: 1px;
+        }
+
+        /* EDUCATION */
+        .edu-timeline {
+            position: relative;
+            padding-left: 28px;
+        }
+
+        .edu-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            bottom: 0;
+            width: 1.5px;
+            background: var(--border);
+        }
+
+        .edu-item {
+            position: relative;
+            margin-bottom: 44px;
+            padding: 28px 32px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .edu-item:hover {
+            transform: translateX(4px);
+            box-shadow: -6px 0 0 var(--accent);
+        }
+
+        .edu-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 32px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--paper);
+        }
+
+        .edu-year {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .edu-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.3px;
+            color: var(--ink);
+        }
+
+        .edu-inst {
+            font-size: 14px;
+            color: var(--ink2);
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        .edu-desc {
+            font-size: 13px;
+            color: var(--ink3);
+            margin-top: 12px;
+            line-height: 1.65;
+        }
+
+        .edu-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 14px;
+        }
+
+        .edu-tag {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 3px 10px;
+            background: rgba(26, 26, 255, 0.06);
+            color: var(--accent);
+            border-radius: 100px;
+            border: 1px solid rgba(26, 26, 255, 0.15);
+        }
+
+        /* SERVICES */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .service-card {
+            padding: 32px 28px;
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            background: var(--white);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .service-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .service-num {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+            margin-bottom: 20px;
+        }
+
+        .service-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .service-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 17px;
+            letter-spacing: -0.3px;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .service-desc {
+            font-size: 13px;
+            color: var(--ink2);
+            line-height: 1.7;
+        }
+
+        .service-list {
+            list-style: none;
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .service-list li {
+            font-size: 12px;
+            color: var(--ink3);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .service-list li::before {
+            content: '→';
+            color: var(--accent);
+            font-size: 11px;
+        }
+
+        /* SKILLS */
+        .skills-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .skill-cat-label {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--ink);
+            margin-bottom: 16px;
+            border-bottom: 1.5px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .skill-bar-item {
+            margin-bottom: 16px;
+        }
+
+        .skill-bar-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .skill-bar-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink2);
+        }
+
+        .skill-bar-pct {
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .skill-bar-bg {
+            height: 5px;
+            background: var(--border2);
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 100px;
+            background: var(--ink);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .skill-bar-fill.accent {
+            background: var(--accent);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .stag {
+            font-size: 13px;
+            font-weight: 400;
+            padding: 6px 14px;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            color: var(--ink2);
+            background: var(--white);
+            transition: all 0.2s;
+        }
+
+        .stag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ACHIEVEMENTS */
+        .ach-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .ach-card {
+            padding: 28px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            display: flex;
+            gap: 18px;
+            transition: all 0.25s;
+        }
+
+        .ach-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .ach-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(26, 26, 255, 0.06);
+            border: 1px solid rgba(26, 26, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .ach-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        .ach-sub {
+            font-size: 12px;
+            color: var(--ink3);
+            margin-top: 4px;
+            line-height: 1.55;
+        }
+
+        /* CONTACT */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-intro {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--ink2);
+            font-weight: 300;
+        }
+
+        .contact-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 22px;
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--ink);
+            transition: all 0.25s;
+        }
+
+        .contact-row:hover {
+            border-color: var(--accent);
+            background: var(--white);
+            transform: translateX(4px);
+        }
+
+        .contact-ci {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .contact-clabel {
+            font-size: 11px;
+            color: var(--ink3);
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+        }
+
+        .contact-cval {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-top: 2px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 40px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: rgba(245, 242, 237, 0.5);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            font-size: 13px;
+            color: rgba(245, 242, 237, 0.6);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--paper);
+        }
+
+        /* ANIMATIONS */
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            nav {
+                padding: 16px 24px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 100px 24px 60px;
+            }
+
+            .hero-card {
+                display: none;
+            }
+
+            section {
+                padding: 70px 24px;
+            }
+
+            .about-grid,
+            .skills-layout,
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ach-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+                padding: 32px 24px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+                letter-spacing: -2px;
+            }
+
+            body {
+                cursor: auto;
+            }
+
+            .cursor,
+            .cursor-ring {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- NAV -->
+    <nav>
+        <a class="nav-logo" href="#"><span>S</span>idhaya Katoch</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-eyebrow">Web Developer &amp; Digital Solutions Specialist</div>
+            <h1>Sidhaya<br><em>Katoch</em></h1>
+            <p class="hero-sub">Building modern, high-performance websites and digital solutions for businesses in Jammu
+                and beyond. From Google Business profiles to complete web experiences — I make your brand visible
+                online.</p>
+            <div class="hero-actions">
+                <a href="#services" class="btn-primary">View My Services</a>
+                <a href="#contact" class="btn-outline">Get in Touch</a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-avatar">SK</div>
+            <h3>Sidhaya Katoch</h3>
+            <p>Web Developer · Jammu, J&amp;K</p>
+            <div class="hero-card-divider"></div>
+            <div class="hero-stat-row">
+                <div class="hero-stat">
+                    <div class="hero-stat-num">10+</div>
+                    <div class="hero-stat-lbl">Projects Done</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">5+</div>
+                    <div class="hero-stat-lbl">Services Offered</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">100%</div>
+                    <div class="hero-stat-lbl">Dedication</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">3+</div>
+                    <div class="hero-stat-lbl">Years Learning</div>
+                </div>
+            </div>
+            <div class="status-dot">Available for Freelance Work</div>
+        </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker">
+        <div class="ticker-inner">
+            <span class="ticker-item">Web Development</span>
+            <span class="ticker-item">SEO Optimization</span>
+            <span class="ticker-item">Google Business Profile</span>
+            <span class="ticker-item">UI/UX Design</span>
+            <span class="ticker-item">Mobile Responsive Design</span>
+            <span class="ticker-item">Digital Marketing</span>
+            <span class="ticker-item">Landing Pages</span>
+            <span class="ticker-item">MIET Jammu</span>
+            <span class="ticker-item">Web Development</span>
+            <span class="ticker-item">SEO Optimization</span>
+            <span class="ticker-item">Google Business Profile</span>
+            <span class="ticker-item">UI/UX Design</span>
+            <span class="ticker-item">Mobile Responsive Design</span>
+            <span class="ticker-item">Digital Marketing</span>
+            <span class="ticker-item">Landing Pages</span>
+            <span class="ticker-item">MIET Jammu</span>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-label">Profile</div>
+        <div class="section-title">Who I <span>Am</span></div>
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <p>Hi, I'm <strong>Sidhaya Katoch</strong> — a passionate web developer and digital solutions provider
+                    based in <strong>Jammu, Jammu & Kashmir</strong>. I specialize in crafting modern, responsive
+                    websites and helping local businesses establish a strong online presence.</p>
+                <p>Currently pursuing my studies at <strong>Model Institute of Engineering and Technology (MIET),
+                        Jammu</strong>, I blend academic knowledge with hands-on practical skills to deliver real-world
+                    digital solutions.</p>
+                <p>I believe that every business — whether a small local shop or a growing enterprise — deserves a
+                    powerful digital identity. My goal is to make that accessible, affordable, and impactful for
+                    businesses in Jammu and beyond.</p>
+            </div>
+            <div class="about-details reveal">
+                <div class="detail-row">
+                    <div class="detail-icon">👤</div>
+                    <div>
+                        <div class="detail-key">Full Name</div>
+                        <div class="detail-val">Sidhaya Katoch</div>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-icon">📍</div>
+                    <div>
+                        <div class="detail-key">Location</div>
+                        <div class="detail-val">Jammu, Jammu & Kashmir, India</div>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-icon">🎓</div>
+                    <div>
+                        <div class="detail-key">Institution</div>
+                        <div class="detail-val">MIET — Model Inst. of Eng. & Tech.</div>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-icon">💼</div>
+                    <div>
+                        <div class="detail-key">Role</div>
+                        <div class="detail-val">Web Developer · Freelancer</div>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-icon">🌐</div>
+                    <div>
+                        <div class="detail-key">Languages</div>
+                        <div class="detail-val">English · Hindi</div>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-icon">📧</div>
+                    <div>
+                        <div class="detail-key">Email</div>
+                        <div class="detail-val">sidhaya.katoch@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+        <div class="section-label">Education</div>
+        <div class="section-title">My <span>Journey</span></div>
+        <div class="edu-timeline">
+            <div class="edu-item reveal">
+                <div class="edu-year">2024 — Present</div>
+                <div class="edu-title">B.Tech — Computer Science & Engineering</div>
+                <div class="edu-inst">Model Institute of Engineering and Technology (MIET), Jammu</div>
+                <div class="edu-desc">Pursuing a Bachelor's degree in Computer Science with focus on software
+                    development, data structures, algorithms, web technologies, and database management. Actively
+                    applying classroom knowledge to real-world freelance projects.</div>
+                <div class="edu-tags">
+                    <span class="edu-tag">Data Structures</span>
+                    <span class="edu-tag">Web Development</span>
+                    <span class="edu-tag">Database Systems</span>
+                    <span class="edu-tag">Operating Systems</span>
+                    <span class="edu-tag">Software Engineering</span>
+                </div>
+            </div>
+            <div class="edu-item reveal">
+                <div class="edu-year">Completed 2024</div>
+                <div class="edu-title">Senior Secondary — Class XII</div>
+                <div class="edu-inst">CBSE Board · Science Stream (PCM + Computer Science)</div>
+                <div class="edu-desc">Completed Class XII with Physics, Chemistry, Mathematics, and Computer Science.
+                    Developed foundational programming skills and strong analytical thinking that paved the way for
+                    engineering.</div>
+                <div class="edu-tags">
+                    <span class="edu-tag">Python</span>
+                    <span class="edu-tag">Computer Science</span>
+                    <span class="edu-tag">Mathematics</span>
+                    <span class="edu-tag">Physics</span>
+                </div>
+            </div>
+            <div class="edu-item reveal">
+                <div class="edu-year">Completed 2022</div>
+                <div class="edu-title">Secondary — Class X</div>
+                <div class="edu-inst">CBSE Board</div>
+                <div class="edu-desc">Completed Class X board examinations with strong academic performance. Discovered
+                    early interest in technology and digital tools, beginning self-study in HTML and web basics.</div>
+                <div class="edu-tags">
+                    <span class="edu-tag">CBSE Board</span>
+                    <span class="edu-tag">All Subjects</span>
+                    <span class="edu-tag">Introduction to IT</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="section-label">What I Do</div>
+        <div class="section-title">My <span>Services</span></div>
+        <div class="services-grid">
+
+            <div class="service-card reveal">
+                <div class="service-num">01</div>
+                <span class="service-icon">🗺️</span>
+                <div class="service-title">Google Business Profile</div>
+                <div class="service-desc">Set up and optimize your Google Business Profile so customers can find you
+                    instantly on Google Search and Maps.</div>
+                <ul class="service-list">
+                    <li>Profile creation & verification</li>
+                    <li>Photos, hours & info setup</li>
+                    <li>Review management strategy</li>
+                    <li>Local SEO integration</li>
+                </ul>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-num">02</div>
+                <span class="service-icon">💻</span>
+                <div class="service-title">Website Design & Development</div>
+                <div class="service-desc">Custom, professional websites built from scratch — fast, responsive, and
+                    tailored to your brand identity and business goals.</div>
+                <ul class="service-list">
+                    <li>Business & portfolio sites</li>
+                    <li>Landing pages</li>
+                    <li>E-commerce stores</li>
+                    <li>CMS integration</li>
+                </ul>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-num">03</div>
+                <span class="service-icon">📱</span>
+                <div class="service-title">Mobile-First Design</div>
+                <div class="service-desc">Every website I build is fully responsive and optimized for smartphones —
+                    ensuring a seamless experience on all devices.</div>
+                <ul class="service-list">
+                    <li>Responsive layouts</li>
+                    <li>Touch-friendly UI</li>
+                    <li>Mobile performance tuning</li>
+                    <li>Cross-device testing</li>
+                </ul>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-num">04</div>
+                <span class="service-icon">🔍</span>
+                <div class="service-title">SEO Optimization</div>
+                <div class="service-desc">Improve your website's visibility on Google with proven on-page SEO strategies
+                    that drive organic traffic and real customers.</div>
+                <ul class="service-list">
+                    <li>Keyword research & mapping</li>
+                    <li>On-page SEO (meta, headings)</li>
+                    <li>Page speed optimization</li>
+                    <li>Google Search Console setup</li>
+                </ul>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-num">05</div>
+                <span class="service-icon">🎨</span>
+                <div class="service-title">UI/UX Design</div>
+                <div class="service-desc">Clean, intuitive interface design that puts the user first — creating digital
+                    experiences that engage, convert, and impress.</div>
+                <ul class="service-list">
+                    <li>Wireframes & prototypes</li>
+                    <li>Brand-consistent visuals</li>
+                    <li>Figma design files</li>
+                    <li>Usability-focused layouts</li>
+                </ul>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-num">06</div>
+                <span class="service-icon">📣</span>
+                <div class="service-title">Digital Marketing Setup</div>
+                <div class="service-desc">Help your business go digital with foundational marketing tools — social media
+                    presence, analytics, and online visibility.</div>
+                <ul class="service-list">
+                    <li>Google Analytics setup</li>
+                    <li>Social media linking</li>
+                    <li>Basic ad campaign guidance</li>
+                    <li>Online brand presence audit</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work">
+        <div class="section-label">My Projects</div>
+        <div class="section-title">Selected <span>Work</span></div>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-num">01</div>
+                <h3 class="service-title">STC Red</h3>
+                <p class="service-desc">Advanced performance fitness and strength training platform built with modern web technologies.</p>
+                <a href="https://stc-red.vercel.app" target="_blank" style="display: inline-block; margin-top: 15px; color: var(--accent); text-decoration: none; font-weight: 500; font-size: 13px;">Visit Website →</a>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-num">02</div>
+                <h3 class="service-title">Dental Web</h3>
+                <p class="service-desc">A premium, clean digital solution for dental healthcare providers to showcase their services.</p>
+                <a href="https://dental-web-two.vercel.app" target="_blank" style="display: inline-block; margin-top: 15px; color: var(--accent); text-decoration: none; font-weight: 500; font-size: 13px;">Visit Website →</a>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-num">03</div>
+                <h3 class="service-title">C9 Run Club</h3>
+                <p class="service-desc">Community-driven platform for running enthusiasts, featuring event management and club details.</p>
+                <a href="https://c9-runclub.vercel.app" target="_blank" style="display: inline-block; margin-top: 15px; color: var(--accent); text-decoration: none; font-weight: 500; font-size: 13px;">Visit Website →</a>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-num">04</div>
+                <h3 class="service-title">Best Dose</h3>
+                <p class="service-desc">E-commerce inspired showcase for high-quality supplements and wellness products.</p>
+                <a href="https://best-dose.vercel.app" target="_blank" style="display: inline-block; margin-top: 15px; color: var(--accent); text-decoration: none; font-weight: 500; font-size: 13px;">Visit Website →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="section-label">Capabilities</div>
+        <div class="section-title">My <span>Skills</span></div>
+        <div class="skills-layout">
+            <div class="reveal">
+                <div class="skill-cat-label">Technical Skills</div>
+                <div class="skill-bar-item">
+                    <div class="skill-bar-top"><span class="skill-bar-name">HTML & CSS</span><span
+                            class="skill-bar-pct">90%</span></div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill accent" data-width="90"></div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-bar-top"><span class="skill-bar-name">JavaScript</span><span
+                            class="skill-bar-pct">72%</span></div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill accent" data-width="72"></div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Python</span><span
+                            class="skill-bar-pct">68%</span></div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill accent" data-width="68"></div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-bar-top"><span class="skill-bar-name">SEO & Google Tools</span><span
+                            class="skill-bar-pct">80%</span></div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill accent" data-width="80"></div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Responsive / Mobile Design</span><span
+                            class="skill-bar-pct">85%</span></div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill accent" data-width="85"></div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-bar-top"><span class="skill-bar-name">UI/UX (Figma, Canva)</span><span
+                            class="skill-bar-pct">74%</span></div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill accent" data-width="74"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <div class="skill-cat-label">Tools & Platforms</div>
+                <div class="skill-tags">
+                    <span class="stag">VS Code</span>
+                    <span class="stag">Figma</span>
+                    <span class="stag">Canva</span>
+                    <span class="stag">Git & GitHub</span>
+                    <span class="stag">Google Analytics</span>
+                    <span class="stag">Google Search Console</span>
+                    <span class="stag">Google Sites</span>
+                    <span class="stag">WordPress</span>
+                    <span class="stag">Netlify</span>
+                    <span class="stag">MS Office Suite</span>
+                    <span class="stag">Vercel</span>
+                    <span class="stag">Firebase (Learning)</span>
+                </div>
+
+                <div class="skill-cat-label" style="margin-top: 20px;">Soft Skills</div>
+                <div class="skill-bar-item">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Communication</span><span
+                            class="skill-bar-pct">90%</span></div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-width="90"></div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Problem Solving</span><span
+                            class="skill-bar-pct">85%</span></div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-width="85"></div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Creativity & Design Thinking</span><span
+                            class="skill-bar-pct">88%</span></div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-width="88"></div>
+                    </div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="skill-bar-top"><span class="skill-bar-name">Team Collaboration</span><span
+                            class="skill-bar-pct">82%</span></div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-width="82"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements">
+        <div class="section-label">Milestones</div>
+        <div class="section-title">Achievements &amp; <span>Highlights</span></div>
+        <div class="ach-grid">
+            <div class="ach-card reveal">
+                <div class="ach-icon">🏆</div>
+                <div>
+                    <div class="ach-title">Academic Excellence — Class X</div>
+                    <div class="ach-sub">Achieved strong academic results in CBSE Class X board examinations, securing
+                        merit recognition at school level.</div>
+                </div>
+            </div>
+            <div class="ach-card reveal">
+                <div class="ach-icon">🌐</div>
+                <div>
+                    <div class="ach-title">Web Development Projects</div>
+                    <div class="ach-sub">Successfully built and deployed multiple high-performance web applications using modern stacks like Vite and Vercel.</div>
+                </div>
+            </div>
+            <div class="ach-card reveal">
+                <div class="ach-icon">🌐</div>
+                <div>
+                    <div class="ach-title">Self-Taught Web Developer</div>
+                    <div class="ach-sub">Independently mastered HTML, CSS, and JavaScript through personal projects and
+                        online resources alongside formal education.</div>
+                </div>
+            </div>
+            <div class="ach-card reveal">
+                <div class="ach-icon">🗺️</div>
+                <div>
+                    <div class="ach-title">Google Business Profile Setup</div>
+                    <div class="ach-sub">Successfully set up and optimized Google Business Profiles for local businesses
+                        in Jammu, improving their online discoverability.</div>
+                </div>
+            </div>
+            <div class="ach-card reveal">
+                <div class="ach-icon">🔍</div>
+                <div>
+                    <div class="ach-title">SEO Campaign — Local Business</div>
+                    <div class="ach-sub">Implemented an on-page SEO strategy for a local Jammu business, resulting in
+                        measurable improvement in Google search ranking.</div>
+                </div>
+            </div>
+            <div class="ach-card reveal">
+                <div class="ach-icon">🎓</div>
+                <div>
+                    <div class="ach-title">MIET Jammu — B.Tech Enrollment</div>
+                    <div class="ach-sub">Secured admission to B.Tech in Computer Science Engineering at Model Institute
+                        of Engineering and Technology, Jammu (2024).</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="section-label">Get in Touch</div>
+        <div class="section-title">Let's <span>Work Together</span></div>
+        <div class="contact-layout">
+            <div class="reveal">
+                <p class="contact-intro">Have a project in mind? Need a website for your business, a Google Business
+                    Profile setup, or SEO help? I'd love to hear from you. Based in Jammu but working with clients
+                    everywhere — let's build something great together.</p>
+                <div
+                    style="margin-top:28px; padding:24px; background:rgba(26,26,255,0.05); border:1px solid rgba(26,26,255,0.12); border-radius:16px;">
+                    <div
+                        style="font-family:'Syne',sans-serif; font-weight:700; font-size:15px; color:var(--accent); margin-bottom:8px;">
+                        Open to Opportunities</div>
+                    <div style="font-size:13px; color:var(--ink2); line-height:1.7;">Freelance projects · Internships ·
+                        Collaborations · Part-time development work</div>
+                </div>
+            </div>
+            <div class="contact-cards reveal">
+                <a class="contact-row" href="mailto:sidhaya.katoch@gmail.com">
+                    <div class="contact-ci">📧</div>
+                    <div>
+                        <div class="contact-clabel">Email</div>
+                        <div class="contact-cval">sidhaya.katoch@gmail.com</div>
+                    </div>
+                </a>
+                <a class="contact-row" href="#">
+                    <div class="contact-ci">📍</div>
+                    <div>
+                        <div class="contact-clabel">Location</div>
+                        <div class="contact-cval">Jammu, Jammu & Kashmir, India</div>
+                    </div>
+                </a>
+                <a class="contact-row" href="#">
+                    <div class="contact-ci">🎓</div>
+                    <div>
+                        <div class="contact-clabel">College</div>
+                        <div class="contact-cval">MIET Jammu — B.Tech CSE</div>
+                    </div>
+                </a>
+                <a class="contact-row" href="tel:+911234567890">
+                    <div class="contact-ci">📞</div>
+                    <div>
+                        <div class="contact-clabel">Phone</div>
+                        <div class="contact-cval">Contact for Number</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo"><span>S</span>idhaya Katoch</div>
+        <div class="footer-text">© 2025 Sidhaya Katoch · Web Developer · Jammu, J&K</div>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+        // Custom cursor
+        const cursor = document.getElementById('cursor');
+        const ring = document.getElementById('cursorRing');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            setTimeout(() => {
+                ring.style.left = e.clientX + 'px';
+                ring.style.top = e.clientY + 'px';
+            }, 60);
+        });
+
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    // Animate skill bars
+                    e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                        bar.style.transform = `scaleX(${parseInt(bar.dataset.width) / 100})`;
+                    });
+                }
+            });
+        }, { threshold: 0.15 });
+        reveals.forEach(r => observer.observe(r));
+    </script>
+</body>
+
+</html>
